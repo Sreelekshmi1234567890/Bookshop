@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+{% extends 'index.html'%}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>BOOKS DETAILS</h1>
+<div class="row">
+            <div class="col-md-12">
+              <div class="card">
+                <div class="table-responsive pt-3">
+                  <table class="table table-striped project-orders-table">
+                    <thead>
+                      <tr>
+                          <th class="ml-5">BOOK TITLE</th>
+                          <th>AUTHOR NAME </th>
+                          <th>BOOK CATEGORY </th>
+                          <th>BOOK PRICE </th>
+                          <th>BOOK PUBLISHER NAME </th>
+                          <th>BOOK DESCRIPTION </th>
+                          <th>BOOK PROFILE IMAGE</th>
+                          <th>Actions</th>
+                      </tr>
+                    {% for b in data %}
+                    <tr>
+                        <td>{{b.Book_Title}}</td>
+                        <td>{{b.Author_Name}}</td>
+                        <td>{{b.Book_Category}}</td>
+                        <td>{{b.Book_Price}}</td>
+                        <td>{{b.Publisher_Name}}</td>
+                        <td>{{b.Book_Description}}</td>
+                        <td>
+                            <img src="{{b.Book_Image.url}}" >
+                        </td>
+                         <td>
+                          <div class="d-flex align-items-center">
+                            <button class="btn btn-success btn-sm btn-icon-text mr-3">
+                              <a class="typcn typcn-edit btn-icon-append" href="{% url 'Edit_Book_Details' book_id=b.id%}">Edit</a>
+                            </button>
+                            <button class="btn btn-danger btn-sm btn-icon-text">
+                              <a class="typcn typcn-delete-outline btn-icon-append" href="{% url 'Delete_Book_Details' bk_id=b.id %}">Delete</a>
+                            </button>
+                          </div>
+                        </td>
+                    </tr>
+                    </thead>
+                      <tbody>
+                      </tbody>
+                      {% endfor %}
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    {% if messages %}
+        {% for i in messages%}
+            {% if i.tags == 'success' %}
+                <script>
+                    swal('{{i}}', '', 'success')
+                </script>
+
+            {% elif i.tags == 'warning' %}
+                <script>
+                    swal('{{i}}', '', 'warning')
+                </script>
+
+            {% elif i.tags == 'info' %}
+                <script>
+                    swal('{{i}}', '', 'info')
+                </script>
+
+
+            {% else %}
+                <script>
+                    swal('{{i}}', '', 'error')
+                </script>
+            {% endif %}
+        {% endfor%}
+    {% endif %}
+</body>
+</html>
+{% endblock %}

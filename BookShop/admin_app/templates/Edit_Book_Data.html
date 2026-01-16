@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+{% extends 'index.html' %}
+{% block content%}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="col-12 grid-margin stretch-card">
+              <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">ADD BOOKS </h4>
+                  <p class="card-description">
+                    Add Books Details
+                  </p>
+                  <form class="forms-sample" method="post" action="{% url 'Update_Book_Details' B_id=book.id %}" enctype="multipart/form-data">
+                      {% csrf_token %}
+                      <div class="form-group">
+                      <label >Book Title</label>
+                      <input type="text" class="form-control" id="exampleInputtitle1" placeholder="Book Title" name="b_title" value="{{book.Book_Title}}">
+                    </div>
+
+                    <div class="form-group">
+                      <label > Author Name</label>
+                      <input type="text" class="form-control" id="exampleInputPlace1" placeholder="Author Name" name="auth_name" value="{{book.Author_Name}}">
+                    </div>
+
+                    <div class="form-group">
+                      <label for="exampleSelectGender">Book Category</label>
+                        <select class="form-control" id="exampleSelectGender" name="b_category">
+                          <option >{{book.Book_Category}}</option>
+                            {% for i in categories %}
+                          <option>{{i.Category_Name}}</option>
+                            {% endfor %}
+                        </select>
+                      </div>
+                       <div class="form-group">
+                      <label>Book Price</label>
+                      <input type="number" class="form-control" id="exampleInputMobile1" placeholder="Book Price" name="b_price" value="{{book.Book_Price}}">
+                    </div>
+
+                        <div class="form-group">
+                      <label >Publisher Name</label>
+                      <input type="text" class="form-control" id="exampleInputCName1" placeholder="Publisher Name" name="p_name" value="{{book.Publisher_Name}}">
+                    </div>
+
+                     <div class="form-group">
+                      <label for="exampleTextarea1">Book Description </label>
+                      <textarea class="form-control" id="exampleTextarea1" rows="4" name="b_description" placeholder="Book Description">{{book.Book_Description}}</textarea>
+                    </div>
+
+                       <div class="form-group">
+                      <label>File upload</label>
+                            <img src="{{book.Book_Image.url }}"  width="180px" height="180px">
+                      <input type="file" class="form-control" id="exampleInputImage3" placeholder="Upload Image" name="b_image">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                    <button class="btn btn-light">Cancel</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    {% if messages %}
+        {% for i in messages%}
+            {% if i.tags == 'success' %}
+                <script>
+                    swal('{{i}}', '', 'success')
+                </script>
+
+            {% elif i.tags == 'warning' %}
+                <script>
+                    swal('{{i}}', '', 'warning')
+                </script>
+
+            {% elif i.tags == 'info' %}
+                <script>
+                    swal('{{i}}', '', 'info')
+                </script>
+
+
+            {% else %}
+                <script>
+                    swal('{{i}}', '', 'error')
+                </script>
+            {% endif %}
+        {% endfor%}
+    {% endif %}
+</body>
+</html>
+{% endblock %}

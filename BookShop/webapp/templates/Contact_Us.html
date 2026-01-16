@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+	<title>Book Shop-Contact Page</title>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="format-detection" content="telephone=no">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="author" content="">
+	<meta name="keywords" content="">
+	<meta name="description" content="">
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+		integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+
+	<link rel="stylesheet" type="text/css" href="{% static 'web/css/normalize.css' %}">
+	<link rel="stylesheet" type="text/css" href="{% static 'web/icomoon/icomoon.css' %}">
+	<link rel="stylesheet" type="text/css" href="{% static 'web/css/vendor.css' %}">
+	<link rel="stylesheet" type="text/css" href="{% static 'web/style.css' %}">
+	<link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,400i,700,700i&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Amatic+SC:400,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'contact/css/open-iconic-bootstrap.min.css' %}">
+    <link rel="stylesheet" href="css/animate.css">
+
+    <link rel="stylesheet" href="{% static 'contact/css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'contact/css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'contact/css/magnific-popup.css' %}">
+
+    <link rel="stylesheet" href="{% static 'contact/css/aos.css' %}">
+
+    <link rel="stylesheet" href="{% static 'contact/css/ionicons.min.css' %}">
+
+    <link rel="stylesheet" href="{% static 'contact/css/bootstrap-datepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'contact/css/jquery.timepicker.css' %}">
+
+
+    <link rel="stylesheet" href="{% static 'contact/css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'contact/css/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'contact/css/style.css' %}">
+
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#header" tabindex="0">
+
+	<div id="header-wrap">
+
+		<div class="top-content">
+			<div class="container-fluid">
+				<div class="row">
+					<div class="col-md-6">
+						<div class="social-links">
+							<ul>
+								<li>
+									<a href="#"><i class="icon icon-facebook"></i></a>
+								</li>
+<!--								<li>-->
+<!--									<a href="#"><i class="icon icon-twitter"></i></a>-->
+<!--								</li>-->
+<!--								<li>-->
+<!--									<a href="#"><i class="icon icon-youtube-play"></i></a>-->
+<!--								</li>-->
+<!--								<li>-->
+<!--									<a href="#"><i class="icon icon-behance-square"></i></a>-->
+<!--								</li>-->
+							</ul>
+						</div><!--social-links-->
+					</div>
+					<div class="col-md-6">
+						<div class="right-element">
+							{% if request.session.Name%}
+							<a href="{% url 'Logout' %}" class="user-account for-buy">
+								<i
+									class="icon icon-user"></i><span>Welcome {{request.session.Name }} / Logout</span>
+							</a>
+							{% else %}
+							<a href="{% url 'Login_Page' %}" class="user-account for-buy"><i
+									class="icon icon-user"></i><span>Login</span>
+							</a>
+							{% endif %}
+
+<!--							<a href="#" class="user-account for-buy"><i-->
+<!--									class="icon icon-user"></i><span>Account</span>-->
+<!--							</a>-->
+
+							{% if request.session.Name %}
+                        <a href="{% url 'Cart_Page' %}" class="cart for-buy"><i class="icon icon-clipboard"></i><span>Cart:({{cart_total}})</span></a>
+                        {% endif %}
+							<div class="action-menu">
+
+								<div class="search-bar">
+									<a href="#" class="search-button search-toggle" data-selector="#header-wrap">
+										<i class="icon icon-search"></i>
+									</a>
+									<form role="search" method="get" class="search-box">
+										<input class="search-field text search-input" placeholder="Search"
+											type="search">
+									</form>
+								</div>
+							</div>
+
+						</div><!--top-right-->
+					</div>
+
+				</div>
+			</div>
+		</div><!--top-content-->
+
+		<header id="header">
+			<div class="container-fluid">
+				<div class="row">
+
+					<div class="col-md-2">
+						<div class="main-logo">
+							<a href="index.html"><img src="{% static 'web/images/main-logo.png'%}" alt="logo"></a>
+						</div>
+
+					</div>
+
+					<div class="col-md-10">
+
+						<nav id="navbar">
+							<div class="main-menu stellarnav">
+								<ul class="menu-list">
+									<li class="menu-item "><a href="{% url 'Home_Page'%}">Home</a>
+									</li>
+									<li class="menu-item"><a href="{% url 'About_Page'%}" class="nav-link">About Us</a></li>
+
+									<li class="menu-item has-sub">
+										<a href="#" class="nav-link">Categories</a>
+
+										<ul>
+											{%for c in categories %}
+											<li class="active"><a href="{% url 'Filtered_Books' book_category=c.Category_Name %}">{{c.Category_Name}}</a></li>
+													{% endfor %}
+										</ul>
+
+									</li>
+									<li class="menu-item "><a href="{% url 'Popular_Books_Page'%}" class="nav-link">Popular Books</a></li>
+<!--									<li class="menu-item"><a href="#special-offer" class="nav-link">Offer</a></li>-->
+									<li class="menu-item active"><a href="{% url 'Contact_Page'%}" class="nav-link">Contact Us</a></li>
+<!--									<li class="menu-item"><a href="#download-app" class="nav-link">Download App</a></li>-->
+								</ul>
+
+								<div class="hamburger">
+									<span class="bar"></span>
+									<span class="bar"></span>
+									<span class="bar"></span>
+								</div>
+
+							</div>
+						</nav>
+
+					</div>
+
+				</div>
+			</div>
+		</header>
+
+	</div><!--header-wrap-->
+
+	<section id="billboard">
+
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12">
+
+					<button class="prev slick-arrow">
+						<i class="icon icon-arrow-left"></i>
+					</button>
+
+					<div class="main-slider pattern-overlay">
+						<div class="slider-item">
+							<div class="banner-content">
+								<h2 class="banner-title">Contact Us</h2>
+								<p>Our customers mean the world to us, and we love hearing from you! whether you have a question
+								about an order, a specific book you're looking for, or just want to share your latest read, please don't
+									hesitate to get in touch.Fill out the form below, or reach out using one of the methods listed.We typically
+									respond to all inquiries.</p>
+								<div class="btn-wrap">
+									<a href="#" class="btn btn-outline-accent btn-accent-arrow">Read More<i
+											class="icon icon-ns-arrow-right"></i></a>
+								</div>
+							</div><!--banner-content-->
+							<img src="{% static 'web/images/main-banner1.jpg' %}" alt="banner" class="banner-image">
+						</div><!--slider-item-->
+
+<!--						<div class="slider-item">-->
+<!--							<div class="banner-content">-->
+<!--								<h2 class="banner-title">Birds gonna be Happy</h2>-->
+<!--								<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed eu feugiat amet, libero-->
+<!--									ipsum enim pharetra hac. Urna commodo, lacus ut magna velit eleifend. Amet, quis-->
+<!--									urna, a eu.</p>-->
+<!--								<div class="btn-wrap">-->
+<!--									<a href="#" class="btn btn-outline-accent btn-accent-arrow">Read More<i-->
+<!--											class="icon icon-ns-arrow-right"></i></a>-->
+<!--								</div>-->
+<!--							</div>&lt;!&ndash;banner-content&ndash;&gt;-->
+<!--							<img src="{% static 'web/images/main-banner2.jpg' %}" alt="banner" class="banner-image">-->
+<!--						</div>&lt;!&ndash;slider-item&ndash;&gt;-->
+
+					</div><!--slider-->
+
+					<button class="next slick-arrow">
+						<i class="icon icon-arrow-right"></i>
+					</button>
+
+				</div>
+			</div>
+		</div>
+
+	</section>
+
+    <section class="ftco-section contact-section bg-light">
+      <div class="container">
+      	<div class="row d-flex mb-5 contact-info">
+          <div class="w-100"></div>
+          <div class="col-md-3 d-flex">
+          	<div class="info bg-white p-4">
+	            <p><span>Address:</span>Kakkanad, Kochi</p>
+	          </div>
+          </div>
+          <div class="col-md-3 d-flex">
+          	<div class="info bg-white p-4">
+	            <p><span>Phone:</span> <a href="tel://9496190021">+ 9496 1900 21</a></p>
+	          </div>
+          </div>
+          <div class="col-md-3 d-flex">
+          	<div class="info bg-white p-4">
+	            <p><span>Email:</span> <a href="mailto:info@yoursite.com">bookshop@gmail.com</a></p>
+	          </div>
+          </div>
+          <div class="col-md-3 d-flex">
+          	<div class="info bg-white p-4">
+	            <p><span>Website</span> <a href="#">BookShop.com</a></p>
+	          </div>
+          </div>
+        </div>
+
+        <div class="row block-9">
+          <div class="col-md-6 order-md-last d-flex">
+            <form action="{% url 'Contact_Us_Save' %}" class="bg-white p-5 contact-form" method="post">
+				{% csrf_token %}
+              <div class="form-group">
+                <input type="text" class="form-control" placeholder="Your Name" name="u_name">
+              </div>
+              <div class="form-group">
+                <input type="email" class="form-control" placeholder="Your Email" name="u_email">
+              </div>
+              <div class="form-group">
+                <input type="text" class="form-control" placeholder="Subject" name="u_subject">
+              </div>
+              <div class="form-group">
+                <textarea name="u_message" id="" cols="30" rows="7" class="form-control" placeholder="Message" ></textarea>
+              </div>
+              <div class="form-group">
+                <input type="submit" value="Send Message" class="btn btn-primary py-3 px-5">
+              </div>
+            </form>
+
+          </div>
+
+<!--          <div class="col-md-6 d-flex">-->
+<!--          	<div id="map" class="bg-white" style="position: relative; overflow: hidden;">-->
+<!--                <div style="height: 100%; width: 100%; position: absolute; top: 0px; left: 0px; background-color: rgb(229, 227, 223);">-->
+<!--                    <div class="gm-err-container">-->
+<!--                        <div class="gm-err-content">-->
+<!--                            <div class="gm-err-icon">-->
+<!--                                <img src="https://maps.gstatic.com/mapfiles/api-3/images/icon_error.png" alt="" draggable="false" style="user-select: none;">-->
+<!--                            </div>-->
+<!--                            <div class="gm-err-title">Oops! Something went wrong.</div>-->
+<!--                            <div class="gm-err-message">This page didn't load Google Maps correctly. See the JavaScript console for technical details.</div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--          </div>-->
+        </div>
+      </div>
+    </section>
+
+
+
+
+	<footer >
+		<div class="container">
+			<div class="row">
+
+				<div class="col-md-4">
+
+					<div class="footer-item">
+						<div class="company-brand">
+<!--							<img src="{% static 'web/images/main-logo.png' %}" alt="logo" class="footer-logo">-->
+							<br><br><br>
+							<p>"We are a space for book lovers and welcome all your thoughts and questions.Feel Free to contact us regarding
+							online orders, in- store events, or general inquiries.We look forward to connecting with you!"</p>
+						</div>
+					</div>
+
+				</div>
+
+				<div class="col-md-2">
+
+					<div class="footer-menu">
+						<h5>About Us</h5>
+						<ul class="menu-list">
+							<li class="menu-item">
+								<a href="#">vision</a>
+							</li>
+							<li class="menu-item">
+								<a href="#">articles </a>
+							</li>
+							<li class="menu-item">
+								<a href="#">careers</a>
+							</li>
+							<li class="menu-item">
+								<a href="#">service terms</a>
+							</li>
+							<li class="menu-item">
+								<a href="#">donate</a>
+							</li>
+						</ul>
+					</div>
+
+				</div>
+				<div class="col-md-2">
+
+					<div class="footer-menu">
+						<h5>Discover</h5>
+						<ul class="menu-list">
+							<li class="menu-item">
+								<a href="#">Home</a>
+							</li>
+							<li class="menu-item">
+								<a href="#">Books</a>
+							</li>
+							<li class="menu-item">
+								<a href="#">Authors</a>
+							</li>
+							<li class="menu-item">
+								<a href="#">Subjects</a>
+							</li>
+							<li class="menu-item">
+								<a href="#">Advanced Search</a>
+							</li>
+						</ul>
+					</div>
+
+				</div>
+				<div class="col-md-2">
+
+					<div class="footer-menu">
+						<h5>My account</h5>
+						<ul class="menu-list">
+							<li class="menu-item">
+								<a href="#">Sign In</a>
+							</li>
+							<li class="menu-item">
+								<a href="#">View Cart</a>
+							</li>
+							<li class="menu-item">
+								<a href="#">My Wishtlist</a>
+							</li>
+							<li class="menu-item">
+								<a href="#">Track My Order</a>
+							</li>
+						</ul>
+					</div>
+
+				</div>
+				<div class="col-md-2">
+
+					<div class="footer-menu">
+						<h5>Help</h5>
+						<ul class="menu-list">
+							<li class="menu-item">
+								<a href="#">Help center</a>
+							</li>
+							<li class="menu-item">
+								<a href="#">Report a problem</a>
+							</li>
+							<li class="menu-item">
+								<a href="#">Suggesting edits</a>
+							</li>
+							<li class="menu-item">
+								<a href="#">Contact us</a>
+							</li>
+						</ul>
+					</div>
+
+				</div>
+
+			</div>
+			<!-- / row -->
+
+		</div>
+	</footer>
+
+	<div id="footer-bottom">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12">
+
+					<div class="copyright">
+						<div class="row">
+
+							<div class="col-md-6">
+								<p>© 2022 All rights reserved. Free HTML Template by <a
+										href="https://www.templatesjungle.com/" target="_blank">TemplatesJungle</a></p>
+							</div>
+
+							<div class="col-md-6">
+								<div class="social-links align-right">
+									<ul>
+										<li>
+											<a href="#"><i class="icon icon-facebook"></i></a>
+										</li>
+										<li>
+											<a href="#"><i class="icon icon-twitter"></i></a>
+										</li>
+										<li>
+											<a href="#"><i class="icon icon-youtube-play"></i></a>
+										</li>
+										<li>
+											<a href="#"><i class="icon icon-behance-square"></i></a>
+										</li>
+									</ul>
+								</div>
+							</div>
+
+						</div>
+					</div><!--grid-->
+
+				</div><!--footer-bottom-content-->
+			</div>
+		</div>
+	</div>
+
+	<script src="{% static 'web/js/jquery-1.11.0.min.js' %}"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+		crossorigin="anonymous"></script>
+	<script src="{% static 'web/js/plugins.js' %}"></script>
+	<script src="{% static 'web/js/script.js' %}"></script>
+
+</body>
+
+</html>

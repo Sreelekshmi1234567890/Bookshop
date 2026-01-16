@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+
+</head>
+<body>
+  <div class="container">
+    <h2>Create Account</h2>
+    <form method="post" action="{% url 'Save_User' %}" name="form">
+      {% csrf_token %}
+<!--      <input type="text" name="fullname" placeholder="Full Name" required>-->
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password">
+      <input type="password" name="c_password" placeholder="Confirm Password" >
+      <button type="submit">Sign Up</button>
+    </form>
+    <a href="{% url 'Login_Page' %}" class="link">Already have an account? Sign In</a>
+  </div>
+  <style>
+    /* override button color for sign up */
+    button {
+      background-color: #28a745;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+    .link {
+      color: #28a745;
+    }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f9f9f9, #dfe9f3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  width: 350px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  background-color: #4a90e2;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #357ab8;
+}
+
+.link {
+  margin-top: 15px;
+  display: block;
+  color: #4a90e2;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: none;
+}
+
+.error {
+  color: red;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+  </style>
+
+<script>
+  function pass_validation(){
+    p1=document.form.password.value;
+    p2= document.form.c_password.value;
+  
+            if(p1=="" || p1==null){
+                alert("Password can't be null or blank...!")
+            }
+            else if(p2 ==""){
+                alert("Confirm Password can't be null or blank...!")
+
+            }
+            else if(p1.length < 8){
+                alert("Password must contain atleast 8 characters")
+            }
+            else if(p1==p2){
+                return true;
+            }
+            else{
+                alert("Passwords does't match")
+            }
+    
+  }
+
+</script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+    {% if messages %}
+        {% for i in messages%}
+            {% if i.tags == 'success' %}
+                <script>
+                    swal('{{i}}', '', 'success')
+                </script>
+
+            {% elif i.tags == 'warning' %}
+                <script>
+                    swal('{{i}}', '', 'warning')
+                </script>
+
+            {% elif i.tags == 'info' %}
+                <script>
+                    swal('{{i}}', '', 'info')
+                </script>
+
+
+            {% else %}
+                <script>
+                    swal('{{i}}', '', 'error')
+                </script>
+            {% endif %}
+        {% endfor%}
+    {% endif %}
+</body>
+</html>

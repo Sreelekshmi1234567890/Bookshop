@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <title>Book Shop-Payment Page</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="author" content="">
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+
+    <link rel="stylesheet" type="text/css" href="{% static 'web/css/normalize.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'web/icomoon/icomoon.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'web/css/vendor.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'web/style.css' %}">
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+        .payment-container {
+            max-width: 700px;
+            background: #fff;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        .payment-option {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .payment-option:hover {
+            border-color: #0d6efd;
+            background: #eef4ff;
+        }
+        .payment-option input {
+            transform: scale(1.4);
+            margin-right: 10px;
+        }
+        .btn-pay {
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#header" tabindex="0">
+
+<div id="header-wrap">
+
+    <div class="top-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="social-links">
+                        <ul>
+                            <li>
+                                <a href="#"><i class="icon icon-facebook"></i></a>
+                            </li>
+                            <!--								<li>-->
+                            <!--									<a href="#"><i class="icon icon-twitter"></i></a>-->
+                            <!--								</li>-->
+                            <!--								<li>-->
+                            <!--									<a href="#"><i class="icon icon-youtube-play"></i></a>-->
+                            <!--								</li>-->
+                            <!--								<li>-->
+                            <!--									<a href="#"><i class="icon icon-behance-square"></i></a>-->
+                            <!--								</li>-->
+                        </ul>
+                    </div><!--social-links-->
+                </div>
+                <div class="col-md-6">
+                    <div class="right-element">
+                        {% if request.session.Name%}
+                        <a href="{% url 'Logout' %}" class="user-account for-buy">
+                            <i
+                                    class="icon icon-user"></i><span>Welcome {{request.session.Name }} / Logout</span>
+                        </a>
+                        {% else %}
+                        <a href="{% url 'Login_Page' %}" class="user-account for-buy"><i
+                                class="icon icon-user"></i><span>Login</span>
+                        </a>
+                        {% endif %}
+
+                        <!--							<a href="#" class="user-account for-buy"><i-->
+                        <!--									class="icon icon-user"></i><span>Account</span>-->
+                        <!--							</a>-->
+                        {% if request.session.Name %}
+                        <a href="{% url 'Cart_Page' %}" class="cart for-buy"><i class="icon icon-clipboard"></i><span>Cart:({{cart_total}})</span></a>
+                        {% endif %}
+                        <div class="action-menu">
+
+                            <div class="search-bar">
+                                <a href="#" class="search-button search-toggle" data-selector="#header-wrap">
+                                    <i class="icon icon-search"></i>
+                                </a>
+                                <form role="search" method="get" class="search-box">
+                                    <input class="search-field text search-input" placeholder="Search"
+                                           type="search">
+                                </form>
+                            </div>
+                        </div>
+
+                    </div><!--top-right-->
+                </div>
+
+            </div>
+        </div>
+    </div><!--top-content-->
+
+    <header id="header">
+        <div class="container-fluid">
+            <div class="row">
+
+                <div class="col-md-2">
+                    <div class="main-logo">
+                        <a href="index.html"><img src="{% static 'web/images/main-logo.png'%}" alt="logo"></a>
+                    </div>
+
+                </div>
+
+                <div class="col-md-10">
+
+                    <nav id="navbar">
+                        <div class="main-menu stellarnav">
+                            <ul class="menu-list">
+                                <li class="menu-item active"><a href="{% url 'Home_Page'%}">Home</a>
+                                </li>
+                                <li class="menu-item"><a href="{% url 'About_Page'%}" class="nav-link">About Us</a></li>
+
+                                <li class="menu-item has-sub">
+                                    <a href="#" class="nav-link">Categories</a>
+
+                                    <ul>
+                                        {%for c in categories %}
+                                        <li class="active"><a
+                                                href="{% url 'Filtered_Books' book_category=c.Category_Name %}">{{c.Category_Name}}</a>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+
+                                </li>
+                                <li class="menu-item"><a href="{% url 'Popular_Books_Page'%}" class="nav-link">Popular
+                                    Books</a></li>
+                                <!--									<li class="menu-item"><a href="#special-offer" class="nav-link">Offer</a></li>-->
+                                <li class="menu-item"><a href="{% url 'Contact_Page'%}" class="nav-link">Contact Us</a>
+                                </li>
+                                <!--									<li class="menu-item"><a href="#download-app" class="nav-link">Download App</a></li>-->
+                            </ul>
+
+                            <div class="hamburger">
+                                <span class="bar"></span>
+                                <span class="bar"></span>
+                                <span class="bar"></span>
+                            </div>
+
+                        </div>
+                    </nav>
+
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+</div><!--header-wrap-->
+
+    <!-- Bootstrap -->
+
+
+
+
+<div class="payment-container">
+    <h3 class="text-center mb-4">Choose Payment Method</h3>
+
+    <!-- ORDER SUMMARY -->
+    <div class="mb-4">
+        <h5>Order Summary</h5>
+        <hr>
+        <p class="d-flex justify-content-between">
+            <span>Subtotal:</span>
+            <strong>₹{{ sub_total }}</strong>
+        </p>
+
+        <p class="d-flex justify-content-between">
+            <span>Delivery Charge:</span>
+            <strong>₹{{ delivery_charge }}</strong>
+        </p>
+
+        <p class="d-flex justify-content-between fs-5">
+            <span>Total Amount:</span>
+            <strong>₹{{ total_amount }}</strong>
+        </p>
+    </div>
+
+    <!-- PAYMENT OPTIONS FORM -->
+    <form action="#" method="POST">
+        {% csrf_token %}
+
+        <input type="hidden" name="Total" value="{{ total_amount }}">
+
+        <!-- Option 1 -->
+        <label class="payment-option d-flex align-items-center">
+            <input type="radio" name="payment_method" value="COD" required>
+            <span>Cash on Delivery (COD)</span>
+        </label>
+
+        <!-- Option 2 -->
+        <label class="payment-option d-flex align-items-center">
+            <input type="radio" name="payment_method" value="Razorpay">
+            <span>Razorpay Online Payment</span>
+        </label>
+
+        <!-- Option 3 -->
+        <label class="payment-option d-flex align-items-center">
+            <input type="radio" name="payment_method" value="Card">
+            <span>Credit / Debit Card</span>
+        </label>
+
+        <!-- Option 4 -->
+        <label class="payment-option d-flex align-items-center">
+            <input type="radio" name="payment_method" value="UPI">
+            <span>UPI Payment (Google Pay / PhonePe)</span>
+        </label>
+        <button type="submit" class="btn btn-primary btn-pay mt-3">Proceed to Pay</button>
+
+    </form>
+</div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"
+    data-key="rzp_test_0ib0jPwwZ7I1lT"
+    data-amount="{{payy_str}}"
+    data-currency="INR"
+    data-order_id="{{payment.order_id}}"
+    data-buttontext=""
+    data-name="Book Shop"
+    data-description="Your description"
+    data-image=""
+    data-prefill.name="abc"
+    data-prefill.email="abc@gmail.com"
+    data-theme.color="#002f8c"
+ >
+</script>
+</body>
+</html>
